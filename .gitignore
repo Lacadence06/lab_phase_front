@@ -22,7 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-*.env
-*.env.development
-*.env.example
-*.env.production
+
+# Variables d'environnement
+# On ignore les .env locaux/secrets, MAIS on VERSIONNE .env.production
+# (il ne contient que l'URL publique de l'API, pas de secret).
+.env
+.env.local
+.env.development.local
+.env.production.local
+# .env.production est volontairement versionné pour que Vercel l'utilise au build
