@@ -1,0 +1,197 @@
+.task-table-wrapper {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.task-table thead {
+  background: var(--color-bg);
+}
+
+.task-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.task-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.task-table tbody tr {
+  transition: background var(--transition-fast);
+}
+.task-table tbody tr:hover {
+  background: var(--color-bg);
+}
+.task-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.row-completed .task-title-link {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.task-title-link {
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  display: inline-block;
+}
+.task-title-link:hover {
+  color: var(--color-primary);
+}
+
+.task-desc-preview {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.check-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+}
+.check-btn:hover:not(:disabled) {
+  background: var(--color-bg);
+}
+.check-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.check-icon {
+  color: var(--color-text-muted);
+}
+.check-icon-done {
+  color: var(--color-success);
+}
+
+.badge-clickable {
+  cursor: pointer;
+  border: none;
+  transition: opacity var(--transition-fast);
+}
+.badge-clickable:hover:not(:disabled) {
+  opacity: 0.85;
+}
+.badge-clickable:disabled {
+  cursor: default;
+  opacity: 0.8;
+}
+
+.due-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-text-secondary);
+}
+.due-date.overdue {
+  color: var(--color-danger);
+  font-weight: 500;
+}
+
+.creator-name {
+  color: var(--color-text);
+}
+.creator-you {
+  margin-left: 6px;
+  font-size: 11px;
+  padding: 2px 6px;
+}
+
+.task-actions {
+  display: flex;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+.btn-icon-danger:hover:not(:disabled) {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+/* État vide */
+.empty-state {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 60px 24px;
+  text-align: center;
+}
+.empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.empty-state h3 {
+  font-size: 17px;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+.empty-state p {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+/* Responsive : cartes au lieu d'une table sur mobile */
+@media (max-width: 820px) {
+  .task-table thead {
+    display: none;
+  }
+  .task-table,
+  .task-table tbody,
+  .task-table tr,
+  .task-table td {
+    display: block;
+    width: 100%;
+  }
+  .task-table tr {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .task-table td {
+    padding: 6px 0;
+    border-bottom: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .task-table td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--color-text-muted);
+    min-width: 90px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .task-actions {
+    justify-content: flex-start;
+  }
+}
